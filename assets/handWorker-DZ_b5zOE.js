@@ -1,0 +1,3 @@
+{let e=null;self.onmessage=async({data:t})=>{if(t.base){try{let{FilesetResolver:n,HandLandmarker:r}=await import(
+/* @vite-ignore */
+`${t.base}/vision_bundle.js`),i=await n.forVisionTasks(t.base,!0);e=await r.createFromOptions(i,{baseOptions:{modelAssetPath:`${t.base}/hand_landmarker.task`,delegate:`CPU`},runningMode:`VIDEO`,numHands:1,minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5}),self.postMessage({ready:!0})}catch(e){self.postMessage({failed:String(e?.message||e)})}return}let{frame:n,time:r}=t,i=null;try{let t=e.detectForVideo(n,r);t.landmarks?.length&&(i={flat:t.landmarks[0],solid:t.worldLandmarks[0]})}catch(e){self.postMessage({failed:String(e?.message||e)})}n.close(),self.postMessage({hand:i})}}
